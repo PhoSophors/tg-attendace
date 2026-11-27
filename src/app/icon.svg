@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="tg-att-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="52%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#tg-att-bg)" />
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 11.2V9a2.5 2.5 0 0 1 2.5-2.5h2.2" stroke-width="2.35" />
+    <path d="M20.8 6.5H23A2.5 2.5 0 0 1 25.5 9v2.2" stroke-width="2.35" />
+    <path d="M25.5 20.8V23a2.5 2.5 0 0 1-2.5 2.5h-2.2" stroke-width="2.35" />
+    <path d="M11.2 25.5H9A2.5 2.5 0 0 1 6.5 23v-2.2" stroke-width="2.35" />
+    <path d="M11.2 16.4l3.3 3.3 6.7-7.1" stroke-width="2.85" />
+  </g>
+</svg>

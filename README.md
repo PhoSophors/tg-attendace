@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daily Attendance — Telegram Mini App
+
+A clean, mobile-first **Telegram Mini App** for 1-tap GPS geofence attendance check-in and check-out, built with Next.js 16, React 19, Tailwind CSS v4, Magic UI, Leaflet, Drizzle ORM, and Neon Postgres.
+
+> **Demo & Learning Project:** Built in my free time for learning and practice. Demo mode unlocks self-service location editing so anyone can freely test inside/outside check-in zones. In a real workplace or school, set `ALLOW_SELF_LOCATION_SETUP="false"` so only admins manage locations.
+
+## Features
+
+- **Zero-Login Telegram Identity**: Verifies Telegram Mini App `initData` HMAC-SHA256 signatures automatically (with an optional dev-only mock user for local browser testing).
+- **Interactive Free Map Location Picker**: Defaults to live GPS or opens a full-screen Leaflet map (OpenStreetMap + Esri Street/Satellite fallback, zero API keys) with place search and live `20m` / `50m` / `100m` geofence circle preview.
+- **1-Tap Animated GPS Check-In / Check-Out**:
+  - Magic UI `ShimmerButton` + `Ripple` radar rings colored **green** when inside the zone and **red** when outside.
+  - Enforces **Monday – Saturday, 8:00 AM – 6:00 PM** (`Asia/Phnom_Penh`, early arrival from 7:00 AM).
+  - Late check-ins (> 8:00 AM) require a brief reason with 1-tap presets and tailored late notices.
+- **Permanent Attendance History**: Dedicated `/history` page showing on-time/late stats and the exact check-in and check-out location snapshots stored in PostgreSQL — resetting an active location never deletes history.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Turbopack, Cache Components) + React 19 + TypeScript
+- **UI**: Tailwind CSS v4, shadcn/ui, Magic UI (`ShimmerButton`, `Ripple`), Lucide icons
+- **Maps**: Leaflet + OpenStreetMap / Esri free live tiles + Nominatim search
+- **Data & State**: TanStack Query v5, Server Actions + OOP Service/Controller/Route API layer, Zod v4
+- **Database**: Neon Postgres + Drizzle ORM
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure environment variables**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Fill in your Neon Postgres `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (and `TELEGRAM_BOT_TOKEN` for Telegram Mini App verification).
 
-## Learn More
+3. **Run database migrations**
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm db:migrate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Start the dev server**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) to preview locally.
